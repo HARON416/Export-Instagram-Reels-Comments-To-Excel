@@ -22,20 +22,16 @@ func main() {
 	}
 
 	browser, page := utils.Login()
-	defer browser.MustClose()
-	defer page.MustClose()
 
-	config, err := utils.HijackInitialCommentsRequest(page)
+	config, err := utils.HijackInstagramConfig(page)
 	if err != nil {
 		panic(err)
 	}
 
-	fmt.Println("✅ Successfully hijacked initial comments request and extracted configuration.")
-	fmt.Println(config)
+	page.MustClose()
+	browser.MustClose()
 
-	os.Exit(0)
-
-	if _, _, err := utils.ExtractInstagramCommentsWithConfig(postURL, config); err != nil {
+	if _, _, err := utils.ExtractInstagramComments(postURL, config); err != nil {
 		panic(err)
 	}
 }
