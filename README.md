@@ -80,9 +80,26 @@ chmod +x build.sh
 TARGET_OS=windows TARGET_ARCH=amd64 VERSION=0.1.0 ./build.sh
 ```
 
+Or use the make target:
+
+```bash
+make windows
+```
+
+The compiled executable is written to `dist/`, for example:
+
+```text
+dist/instagram-comments-extractor-0.1.0-windows-amd64.exe
+```
+
 If a compatible `windres` binary is available, `build.sh` generates a temporary
 `rsrc_windows_<arch>.syso` file before `go build`. That generated `.syso` file
 should usually not be committed; it is architecture-specific build output.
+
+`dist/` is build output and should usually not be committed to the repository.
+For people who just want to download the Windows executable, prefer attaching the
+signed `.exe` to a GitHub Release or another release/download page instead of
+checking binaries into git.
 
 ## Runtime flow
 
