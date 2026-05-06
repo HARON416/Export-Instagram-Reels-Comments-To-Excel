@@ -4,7 +4,7 @@ TARGET_ARCH ?= amd64
 CHANNEL ?= release
 
 run:
-	go run main.go
+	go run .
 
 tidy:
 	go mod tidy
