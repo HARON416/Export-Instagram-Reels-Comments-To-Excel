@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"flag"
 	"fmt"
 	"os"
 	"strings"
@@ -10,13 +11,26 @@ import (
 )
 
 func main() {
-	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("Enter Instagram post URL to scrape comments from: ")
-	postURL, err := reader.ReadString('\n')
-	if err != nil {
-		panic(err)
+	versionFlag := flag.Bool("version", false, "print build version and exit")
+	postURLFlag := flag.String("url", "", "Instagram post or reel URL")
+	flag.Parse()
+
+	if *versionFlag {
+		fmt.Println(buildVersionString())
+		return
 	}
-	postURL = strings.TrimSpace(postURL)
+
+	postURL := strings.TrimSpace(*postURLFlag)
+	if postURL == "" {
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("Enter Instagram post URL to scrape comments from: ")
+		value, err := reader.ReadString('\n')
+		if err != nil {
+			panic(err)
+		}
+		postURL = strings.TrimSpace(value)
+	}
+
 	if postURL == "" {
 		panic("instagram post URL is required")
 	}

@@ -43,6 +43,12 @@ Or use the make target:
 make run
 ```
 
+Print the embedded build version:
+
+```bash
+go run . -version
+```
+
 When prompted:
 
 ```text
@@ -50,6 +56,33 @@ Enter Instagram post URL to scrape comments from:
 ```
 
 Paste the Instagram post or reel URL and press Enter.
+
+You can also pass the URL directly:
+
+```bash
+go run . -url "https://www.instagram.com/reel/..."
+```
+
+## Windows build metadata
+
+The repo includes Windows packaging metadata so the `.exe` can carry a product
+name, version block, icon, and manifest:
+
+- `app.manifest`: requested execution level and common Windows settings
+- `app.rc`: icon, manifest, and version resource definitions
+- `build.sh`: reproducible build entrypoint for release builds
+- `version.go`: runtime version string populated through `-ldflags`
+
+To build a Windows executable with embedded metadata:
+
+```bash
+chmod +x build.sh
+TARGET_OS=windows TARGET_ARCH=amd64 VERSION=0.1.0 ./build.sh
+```
+
+If a compatible `windres` binary is available, `build.sh` generates a temporary
+`rsrc_windows_<arch>.syso` file before `go build`. That generated `.syso` file
+should usually not be committed; it is architecture-specific build output.
 
 ## Runtime flow
 
